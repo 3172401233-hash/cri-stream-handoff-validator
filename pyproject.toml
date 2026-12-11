@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cri-stream-handoff-validator"
+version = "1.0.0"
+description = "Dependency-free validator and reference state machine for fenced CRI exec, attach, and port-forward handoff"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task" }]
+keywords = ["cri", "kubernetes", "container-runtime", "streaming", "handoff", "generation-fencing"]
+
+[tool.setuptools]
+packages = ["cri_stream_handoff_validator"]
+
+[project.scripts]
+cri-stream-handoff-validator = "cri_stream_handoff_validator.cli:main"
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
